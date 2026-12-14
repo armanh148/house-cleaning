@@ -1,0 +1,127 @@
+{
+  "services": [
+    {
+      "id": "srv-deep-clean",
+      "number": "01",
+      "name": "Signature Deep Clean",
+      "basePrice": 240,
+      "hours": "4.5 – 6 hrs",
+      "scope": "Top-to-bottom seasonal restoration covering trim, cabinets, appliances, and grout.",
+      "active": true
+    },
+    {
+      "id": "srv-recurring",
+      "number": "02",
+      "name": "Recurring Sanctuary",
+      "basePrice": 165,
+      "hours": "2.5 – 3.5 hrs",
+      "scope": "Weekly or biweekly rhythm upkeep with fresh bed linens.",
+      "active": true
+    },
+    {
+      "id": "srv-move",
+      "number": "03",
+      "name": "Move-In & Move-Out",
+      "basePrice": 310,
+      "hours": "5.5 – 7 hrs",
+      "scope": "Inside every drawer, closet shelf, oven, and threshold.",
+      "active": true
+    },
+    {
+      "id": "srv-kitchen-bath",
+      "number": "04",
+      "name": "Kitchen & Bath Detail",
+      "basePrice": 185,
+      "hours": "3 – 4 hrs",
+      "scope": "Mineral descaling, brass care, glass polish & hood degreasing.",
+      "active": true
+    },
+    {
+      "id": "srv-post-reno",
+      "number": "05",
+      "name": "Post-Renovation",
+      "basePrice": 360,
+      "hours": "6 – 8 hrs",
+      "scope": "Multi-pass HEPA fine drywall dust removal & fixture reveal.",
+      "active": true
+    }
+  ],
+  "specialists": [
+    "Marcus Vance",
+    "Elena Morales",
+    "Nadia Lin",
+    "Unassigned"
+  ],
+  "bookings": [
+    {
+      "id": "VH-1042",
+      "name": "Claire Mercer",
+      "email": "claire.mercer@example.com",
+      "service": "Recurring Sanctuary",
+      "size": "2–3 Bedrooms",
+      "frequency": "Biweekly (-15%)",
+      "date": "2026-12-17",
+      "estimate": 189,
+      "status": "Confirmed",
+      "specialist": "Elena Morales",
+      "notes": "Honed travertine kitchen island — use pH-neutral stone formula only.",
+      "createdAt": "2026-12-12T09:15:00.000Z"
+    },
+    {
+      "id": "VH-1043",
+      "name": "Hannah Patel",
+      "email": "hannah.p@example.com",
+      "service": "Post-Renovation",
+      "size": "4+ Bedrooms",
+      "frequency": "One-Time",
+      "date": "2026-12-18",
+      "estimate": 630,
+      "status": "Pending",
+      "specialist": "Marcus Vance",
+      "notes": "New white oak millwork & kitchen hood installation complete; HEPA pass requested.",
+      "createdAt": "2026-12-13T14:30:00.000Z"
+    },
+    {
+      "id": "VH-1044",
+      "name": "David Chen",
+      "email": "d.chen@example.com",
+      "service": "Signature Deep Clean",
+      "size": "2–3 Bedrooms",
+      "frequency": "One-Time",
+      "date": "2026-12-16",
+      "estimate": 324,
+      "status": "In Progress",
+      "specialist": "Nadia Lin",
+      "notes": "Side gate code #4419; golden retriever is friendly.",
+      "createdAt": "2026-12-11T16:40:00.000Z"
+    },
+    {
+      "id": "VH-1045",
+      "name": "Sofia Alvarez",
+      "email": "sofia.alvarez@example.com",
+      "service": "Move-In & Move-Out",
+      "size": "Studio / 1 Bed",
+      "frequency": "One-Time",
+      "date": "2026-12-10",
+      "estimate": 310,
+      "status": "Completed",
+      "specialist": "Elena Morales",
+      "notes": "Keys left in lockbox; final landlord walk-through passed.",
+      "createdAt": "2026-12-08T11:05:00.000Z"
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "sub-1",
+      "email": "claire.mercer@example.com",
+      "source": "Footer Care Guide",
+      "createdAt": "2026-12-10T10:12:00.000Z"
+    },
+    {
+      "id": "sub-2",
+      "email": "architect.monroe@example.com",
+      "source": "Footer Care Guide",
+      "createdAt": "2026-12-11T18:45:00.000Z"
+    }
+  ]
+}
