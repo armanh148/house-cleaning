@@ -1,4 +1,4 @@
-﻿import './admin.css'
+import './admin.css'
 
 const VIEW_META = {
   overview: { eyebrow: 'Operations', title: 'Studio Overview' },

@@ -1,4 +1,4 @@
-﻿# Vera Home Cleaning
+# Vera Home Cleaning
 
 Project is split into:
 

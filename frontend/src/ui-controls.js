@@ -1,4 +1,4 @@
-﻿const DEFAULT_PRICING = {
+const DEFAULT_PRICING = {
   'Signature Deep Clean': { base: 240, hours: '4.5 �?" 6 hrs' },
   'Recurring Sanctuary': { base: 165, hours: '2.5 �?" 3.5 hrs' },
   'Move-In & Move-Out': { base: 310, hours: '5.5 �?" 7 hrs' },
