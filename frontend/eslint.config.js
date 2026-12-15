@@ -17,7 +17,7 @@ export default [
     },
   },
   {
-    files: ['server.js', 'vite.config.js'],
+    files: ['../backend/server.js', 'vite.config.js'],
     languageOptions: {
       ecmaVersion: 2024,
       sourceType: 'module',
