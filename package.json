@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "vera-home-cleaning",
   "private": true,
   "version": "1.0.0",
@@ -9,6 +9,7 @@
     "preview": "npm --prefix frontend run preview",
     "start": "node backend/server.js",
     "dev:server": "node --watch backend/server.js",
+    "dev:backend": "npm --prefix backend run dev",
     "lint": "npm --prefix frontend run lint"
   }
 }

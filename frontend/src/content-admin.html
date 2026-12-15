@@ -1,0 +1,739 @@
+﻿<div class="admin-shell">
+      <!-- Mobile Header -->
+      <header class="admin-mobile-bar">
+        <a href="/" class="admin-brand">
+          <span class="admin-brand-mark" aria-hidden="true"></span>
+          <span class="js-studio-brand">Vera Home Ã‚Â· Studio</span>
+        </a>
+        <button
+          type="button"
+          id="admin-menu-toggle"
+          class="admin-btn admin-btn-secondary"
+          aria-expanded="false"
+          aria-controls="admin-sidebar"
+        >
+          Menu
+        </button>
+      </header>
+
+      <!-- Left Studio Sidebar -->
+      <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin Navigation">
+        <div class="admin-sidebar-top">
+          <a href="/" class="admin-brand">
+            <span class="admin-brand-mark" aria-hidden="true"></span>
+            <span class="js-studio-brand">Vera Home Ã‚Â· Studio</span>
+          </a>
+
+          <nav class="admin-nav">
+            <button type="button" class="admin-nav-btn is-active" data-view="overview">
+              Overview
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="bookings">
+              Bookings
+              <span class="admin-nav-count" id="nav-pending-count">0</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="services">
+              Services &amp; Pricing
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="team">
+              Specialists
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="reviews">
+              Reviews &amp; Cards
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="content">
+              Site Content &amp; Brand
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="media">
+              Media Library
+            </button>
+            <button type="button" class="admin-nav-btn" data-view="subscribers">
+              Subscribers
+            </button>
+          </nav>
+        </div>
+
+        <div class="admin-sidebar-bottom">
+          <div class="admin-studio-meta">
+            <p class="admin-meta-label">Studio Hours</p>
+            <p id="sidebar-hours-weekdays">Mon Ã¢â‚¬â€œ Fri: 8 AM Ã¢â‚¬â€œ 7 PM</p>
+            <p id="sidebar-phone">+1 (512) 555-0194</p>
+          </div>
+          <a href="/" class="admin-btn admin-btn-secondary admin-full-btn">
+            View Public Site Ã¢â€ â€”
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <div>
+            <p class="admin-eyebrow" id="admin-view-eyebrow">Operations</p>
+            <h1 class="admin-page-title" id="admin-page-title">Studio Overview</h1>
+          </div>
+          <div class="admin-topbar-actions">
+            <button type="button" id="admin-refresh-btn" class="admin-btn admin-btn-secondary">
+              Refresh
+            </button>
+            <button type="button" id="admin-new-booking-btn" class="admin-btn admin-btn-primary">
+              + New Booking
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+        <!-- View 1: Overview -->
+        <section id="view-overview" class="admin-view is-active" aria-labelledby="admin-page-title">
+          <div class="admin-kpi-grid" id="admin-kpi-grid"></div>
+
+          <div class="admin-split-grid">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Recent Bookings</h2>
+                <button type="button" class="admin-text-link" data-jump-view="bookings">
+                  Manage all Ã¢â€ â€™
+                </button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Client</th>
+                      <th>Service</th>
+                      <th>Date</th>
+                      <th>Specialist</th>
+                      <th>Estimate</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-bookings-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Service Base Rates</h2>
+                <button type="button" class="admin-text-link" data-jump-view="services">
+                  Edit plans Ã¢â€ â€™
+                </button>
+              </div>
+              <div class="admin-list" id="overview-services-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 2: Bookings -->
+        <section id="view-bookings" class="admin-view" hidden>
+          <div class="admin-toolbar">
+            <div class="admin-filter-tabs" role="tablist" aria-label="Filter bookings by status">
+              <button type="button" class="admin-tab is-active" data-status="All">All</button>
+              <button type="button" class="admin-tab" data-status="Pending">Pending</button>
+              <button type="button" class="admin-tab" data-status="Confirmed">Confirmed</button>
+              <button type="button" class="admin-tab" data-status="In Progress">In Progress</button>
+              <button type="button" class="admin-tab" data-status="Completed">Completed</button>
+              <button type="button" class="admin-tab" data-status="Cancelled">Cancelled</button>
+            </div>
+            <div class="admin-search-wrap">
+              <label for="bookings-search" class="sr-only">Search bookings</label>
+              <input
+                id="bookings-search"
+                type="search"
+                class="admin-input"
+                placeholder="Search client, service, or ref..."
+              />
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ref &amp; Date</th>
+                    <th>Client</th>
+                    <th>Service &amp; Scope</th>
+                    <th>Estimate</th>
+                    <th>Specialist</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Services & Pricing -->
+        <section id="view-services" class="admin-view" hidden>
+          <div class="admin-split-grid admin-services-layout">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Cleaning Plans</h2>
+                <span class="admin-muted">All fields sync directly to homepage &amp; booking form</span>
+              </div>
+              <div id="services-editor-list" class="admin-services-cards"></div>
+            </div>
+
+            <div class="admin-stack-col">
+              <div class="admin-panel">
+                <div class="admin-panel-head">
+                  <h2 class="admin-panel-title">Add New Service</h2>
+                </div>
+                <form id="add-service-form" class="admin-stack-form">
+                  <div class="admin-field-row">
+                    <div class="admin-field">
+                      <label for="new-srv-number">Number</label>
+                      <input id="new-srv-number" type="text" placeholder="06" />
+                    </div>
+                    <div class="admin-field">
+                      <label for="new-srv-name">Service Name</label>
+                      <input id="new-srv-name" type="text" required placeholder="Seasonal Window & Linen Reset" />
+                    </div>
+                  </div>
+                  <div class="admin-field-row">
+                    <div class="admin-field">
+                      <label for="new-srv-price">Base Price ($)</label>
+                      <input id="new-srv-price" type="number" min="40" required placeholder="210" />
+                    </div>
+                    <div class="admin-field">
+                      <label for="new-srv-hours">Duration</label>
+                      <input id="new-srv-hours" type="text" required placeholder="3 Ã¢â‚¬â€œ 4 hrs" />
+                    </div>
+                  </div>
+                  <div class="admin-field">
+                    <label for="new-srv-image">Card Photo</label>
+                    <select id="new-srv-image" class="js-image-select"></select>
+                  </div>
+                  <div class="admin-field">
+                    <label for="new-srv-scope">Scope Summary</label>
+                    <textarea id="new-srv-scope" rows="2" placeholder="Interior glass tracks, sill polish, and drape steaming."></textarea>
+                  </div>
+                  <button type="submit" class="admin-btn admin-btn-primary">Add Service</button>
+                </form>
+              </div>
+
+              <div class="admin-panel">
+                <div class="admin-panel-head">
+                  <h2 class="admin-panel-title">Estimate Multipliers</h2>
+                  <span class="admin-muted">Home Size &amp; Frequency</span>
+                </div>
+                <form id="pricing-rules-form" class="admin-stack-form">
+                  <div class="admin-field">
+                    <label>Home Sizes &amp; Multipliers</label>
+                    <div id="sizes-rules-list" class="admin-rules-list"></div>
+                    <button type="button" id="add-size-rule-btn" class="admin-btn admin-btn-secondary admin-btn-sm">
+                      + Add Size Option
+                    </button>
+                  </div>
+
+                  <div class="admin-field">
+                    <label>Frequencies &amp; Discount Multipliers</label>
+                    <div id="freq-rules-list" class="admin-rules-list"></div>
+                    <button type="button" id="add-freq-rule-btn" class="admin-btn admin-btn-secondary admin-btn-sm">
+                      + Add Frequency Option
+                    </button>
+                  </div>
+
+                  <button type="submit" class="admin-btn admin-btn-primary">Save Pricing Rules</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 4: Specialists (Team) -->
+        <section id="view-team" class="admin-view" hidden>
+          <div class="admin-split-grid">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Home Care Specialists</h2>
+                <span class="admin-muted">Syncs to Team section &amp; booking assignment dropdown</span>
+              </div>
+              <div id="team-editor-list" class="admin-services-cards"></div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Add Specialist</h2>
+              </div>
+              <form id="add-team-form" class="admin-stack-form">
+                <div class="admin-field">
+                  <label for="new-team-name">Full Name</label>
+                  <input id="new-team-name" type="text" required placeholder="Camila Reyes" />
+                </div>
+                <div class="admin-field">
+                  <label for="new-team-role">Role / Specialty</label>
+                  <input id="new-team-role" type="text" required placeholder="Hardwood & Linen Specialist" />
+                </div>
+                <div class="admin-field-row">
+                  <div class="admin-field">
+                    <label for="new-team-exp">Experience</label>
+                    <input id="new-team-exp" type="text" placeholder="6 Years" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="new-team-image">Portrait Photo</label>
+                    <select id="new-team-image" class="js-image-select"></select>
+                  </div>
+                </div>
+                <button type="submit" class="admin-btn admin-btn-primary">Add Specialist</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 5: Reviews, Principles & Results Cards -->
+        <section id="view-reviews" class="admin-view" hidden>
+          <div class="admin-split-grid">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Client Testimonials</h2>
+                <span class="admin-muted">Shown in public homepage slider</span>
+              </div>
+              <div id="reviews-editor-list" class="admin-services-cards"></div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Add Client Review</h2>
+              </div>
+              <form id="add-review-form" class="admin-stack-form">
+                <div class="admin-field">
+                  <label for="new-rev-author">Client Name</label>
+                  <input id="new-rev-author" type="text" required placeholder="Jordan &amp; Ava Brooks" />
+                </div>
+                <div class="admin-field">
+                  <label for="new-rev-meta">Service / Neighborhood</label>
+                  <input id="new-rev-meta" type="text" placeholder="Biweekly Sanctuary Ã‚Â· Hyde Park" />
+                </div>
+                <div class="admin-field">
+                  <label for="new-rev-quote">Quote</label>
+                  <textarea id="new-rev-quote" rows="3" required placeholder="Ã¢â‚¬Å“Quiet, dependable, and thoughtful down to every corner.Ã¢â‚¬Â"></textarea>
+                </div>
+                <button type="submit" class="admin-btn admin-btn-primary">Add Review</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-split-grid" style="margin-top: 1.5rem;">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Principles Sticky Cards (01Ã¢â‚¬â€œ04)</h2>
+              </div>
+              <div id="principles-editor-list" class="admin-services-cards"></div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Results Bento Tiles (1Ã¢â‚¬â€œ5)</h2>
+              </div>
+              <div id="results-editor-list" class="admin-services-cards"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 6: Site Content & Brand -->
+        <section id="view-content" class="admin-view" hidden>
+          <form id="site-content-form" class="admin-stack-col">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Brand, Contact &amp; Hours</h2>
+                <button type="button" id="reset-site-defaults-btn" class="admin-btn admin-btn-secondary admin-btn-sm">
+                  Reset Defaults
+                </button>
+              </div>
+              <div class="admin-form-grid-3">
+                <div class="admin-field">
+                  <label for="site-brandName">Brand Name</label>
+                  <input id="site-brandName" name="brandName" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-studioTitle">Admin Studio Title</label>
+                  <input id="site-studioTitle" name="studioTitle" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-phone">Full Phone</label>
+                  <input id="site-phone" name="phone" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-phoneShort">Navbar Phone Label</label>
+                  <input id="site-phoneShort" name="phoneShort" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-email">Contact Email</label>
+                  <input id="site-email" name="email" type="email" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-addressLine1">Address Line 1</label>
+                  <input id="site-addressLine1" name="addressLine1" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-addressLine2">Address Line 2</label>
+                  <input id="site-addressLine2" name="addressLine2" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-hoursWeekdays">Weekday Hours</label>
+                  <input id="site-hoursWeekdays" name="hoursWeekdays" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-hoursSaturday">Saturday Hours</label>
+                  <input id="site-hoursSaturday" name="hoursSaturday" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-hoursSunday">Sunday Hours</label>
+                  <input id="site-hoursSunday" name="hoursSunday" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-ratingScore">Rating Score</label>
+                  <input id="site-ratingScore" name="ratingScore" type="text" required />
+                </div>
+                <div class="admin-field">
+                  <label for="site-ratingCaption">Rating Caption</label>
+                  <input id="site-ratingCaption" name="ratingCaption" type="text" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Hero &amp; About Philosophy</h2>
+              </div>
+              <div class="admin-stack-form">
+                <div class="admin-field-row">
+                  <div class="admin-field">
+                    <label for="site-heroHeadline">Hero Headline (H1)</label>
+                    <input id="site-heroHeadline" name="heroHeadline" type="text" required />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-heroOverlayHeadline">Hero Fullscreen Overlay Headline</label>
+                    <input id="site-heroOverlayHeadline" name="heroOverlayHeadline" type="text" required />
+                  </div>
+                </div>
+                <div class="admin-field">
+                  <label for="site-heroBody">Hero Body Paragraph</label>
+                  <textarea id="site-heroBody" name="heroBody" rows="2"></textarea>
+                </div>
+                <div class="admin-form-grid-3">
+                  <div class="admin-field">
+                    <label for="site-heroPrimaryCta">Primary CTA Label</label>
+                    <input id="site-heroPrimaryCta" name="heroPrimaryCta" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-heroSecondaryCta">Secondary CTA Label</label>
+                    <input id="site-heroSecondaryCta" name="heroSecondaryCta" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-heroImage">Hero Photo</label>
+                    <select id="site-heroImage" name="heroImage" class="js-image-select"></select>
+                  </div>
+                </div>
+                <div class="admin-field-row">
+                  <div class="admin-field">
+                    <label for="site-aboutEyebrow">About Eyebrow</label>
+                    <input id="site-aboutEyebrow" name="aboutEyebrow" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-aboutStatement">About Statement</label>
+                    <textarea id="site-aboutStatement" name="aboutStatement" rows="2"></textarea>
+                  </div>
+                </div>
+                <div class="admin-form-grid-3">
+                  <div class="admin-field">
+                    <label for="site-aboutHighlight1">About Highlight 1</label>
+                    <textarea id="site-aboutHighlight1" name="aboutHighlight1" rows="2"></textarea>
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-aboutHighlight2">About Highlight 2</label>
+                    <textarea id="site-aboutHighlight2" name="aboutHighlight2" rows="2"></textarea>
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-aboutHighlight3">About Highlight 3</label>
+                    <textarea id="site-aboutHighlight3" name="aboutHighlight3" rows="2"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Section Headings, Final CTA &amp; Footer</h2>
+              </div>
+              <div class="admin-stack-form">
+                <div class="admin-field-row">
+                  <div class="admin-field">
+                    <label for="site-principlesHeadline">Principles Headline</label>
+                    <input id="site-principlesHeadline" name="principlesHeadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-principlesSubheadline">Principles Subheadline</label>
+                    <input id="site-principlesSubheadline" name="principlesSubheadline" type="text" />
+                  </div>
+                </div>
+                <div class="admin-form-grid-3">
+                  <div class="admin-field">
+                    <label for="site-servicesHeadline">Services Heading</label>
+                    <input id="site-servicesHeadline" name="servicesHeadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-resultsHeadline">Results Heading</label>
+                    <input id="site-resultsHeadline" name="resultsHeadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-resultsSubtitle">Results Subtitle</label>
+                    <input id="site-resultsSubtitle" name="resultsSubtitle" type="text" />
+                  </div>
+                </div>
+                <div class="admin-form-grid-3">
+                  <div class="admin-field">
+                    <label for="site-experienceHeadline">Experience Heading</label>
+                    <input id="site-experienceHeadline" name="experienceHeadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-experienceSubcopy">Experience Subcopy</label>
+                    <input id="site-experienceSubcopy" name="experienceSubcopy" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-experienceOverlayStatement">Experience Overlay Quote</label>
+                    <input id="site-experienceOverlayStatement" name="experienceOverlayStatement" type="text" />
+                  </div>
+                </div>
+                <div class="admin-form-grid-3">
+                  <div class="admin-field">
+                    <label for="site-teamsHeadline">Team Section Heading</label>
+                    <input id="site-teamsHeadline" name="teamsHeadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-teamsSubheadline">Team Subheadline</label>
+                    <input id="site-teamsSubheadline" name="teamsSubheadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-testimonialsHeadline">Testimonials Heading</label>
+                    <input id="site-testimonialsHeadline" name="testimonialsHeadline" type="text" />
+                  </div>
+                </div>
+                <div class="admin-field-row">
+                  <div class="admin-field">
+                    <label for="site-ctaScrubHeadline">Final CTA Intro Headline</label>
+                    <input id="site-ctaScrubHeadline" name="ctaScrubHeadline" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-ctaCardTitle">Final CTA Card Title</label>
+                    <input id="site-ctaCardTitle" name="ctaCardTitle" type="text" />
+                  </div>
+                </div>
+                <div class="admin-field-row">
+                  <div class="admin-field">
+                    <label for="site-ctaCardDesc">Final CTA Card Description</label>
+                    <input id="site-ctaCardDesc" name="ctaCardDesc" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-ctaCardButton">Final CTA Button Label</label>
+                    <input id="site-ctaCardButton" name="ctaCardButton" type="text" />
+                  </div>
+                </div>
+                <div class="admin-form-grid-3">
+                  <div class="admin-field">
+                    <label for="site-footerSubscribeTitle">Footer Subscribe Title</label>
+                    <input id="site-footerSubscribeTitle" name="footerSubscribeTitle" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-footerSubscribeDesc">Footer Subscribe Copy</label>
+                    <input id="site-footerSubscribeDesc" name="footerSubscribeDesc" type="text" />
+                  </div>
+                  <div class="admin-field">
+                    <label for="site-copyrightText">Copyright Notice</label>
+                    <input id="site-copyrightText" name="copyrightText" type="text" />
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                <button type="submit" class="admin-btn admin-btn-primary">
+                  Save All Site Content
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- View 7: Media Library -->
+        <section id="view-media" class="admin-view" hidden>
+          <div class="admin-split-grid">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Image Library</h2>
+                <span class="admin-muted">These images are available in all photo dropdowns across the admin</span>
+              </div>
+              <div id="media-editor-list" class="admin-services-cards"></div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Add Image</h2>
+              </div>
+              <form id="add-media-form" class="admin-stack-form">
+                <div class="admin-field">
+                  <label for="new-media-label">Label</label>
+                  <input id="new-media-label" type="text" required placeholder="Living Room Aftercare" />
+                </div>
+                <div class="admin-field">
+                  <label for="new-media-url">Image URL / Path</label>
+                  <input id="new-media-url" type="text" required placeholder="/images/bedroom-fresh.jpg or https://..." />
+                </div>
+                <p class="admin-muted" style="font-size:0.78rem;line-height:1.5;">Use a path from <code>/images/...</code> (place files in <code>public/images</code>) or any public https image URL.</p>
+                <button type="submit" class="admin-btn admin-btn-primary">Add Image</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 8: Subscribers -->
+        <section id="view-subscribers" class="admin-view" hidden>
+          <div class="admin-split-grid">
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Care Guide &amp; Priority Waitlist</h2>
+                <button type="button" id="export-subscribers-btn" class="admin-btn admin-btn-secondary">
+                  Export CSV
+                </button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Email Address</th>
+                      <th>Source</th>
+                      <th>Joined</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="subscribers-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h2 class="admin-panel-title">Add Subscriber</h2>
+              </div>
+              <form id="add-subscriber-form" class="admin-stack-form">
+                <div class="admin-field">
+                  <label for="new-sub-email">Email Address</label>
+                  <input id="new-sub-email" type="email" required placeholder="client@example.com" />
+                </div>
+                <div class="admin-field">
+                  <label for="new-sub-source">Source</label>
+                  <input id="new-sub-source" type="text" value="Manual Studio Entry" />
+                </div>
+                <button type="submit" class="admin-btn admin-btn-primary">Add Subscriber</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Booking Detail / New Booking Modal (All fields editable) -->
+    <div
+      id="admin-booking-modal"
+      class="admin-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="admin-modal-title"
+    >
+      <div class="admin-modal-dialog">
+        <div class="admin-modal-head">
+          <h2 id="admin-modal-title" class="admin-panel-title">New Studio Booking</h2>
+          <button
+            type="button"
+            id="admin-modal-close"
+            class="admin-icon-close"
+            aria-label="Close modal"
+          >
+            Ã¢Å“â€¢
+          </button>
+        </div>
+
+        <form id="admin-booking-form" class="admin-stack-form">
+          <input type="hidden" id="modal-booking-id" />
+          <div class="admin-field-row">
+            <div class="admin-field">
+              <label for="modal-client-name">Client Name</label>
+              <input id="modal-client-name" type="text" required placeholder="Claire Mercer" />
+            </div>
+            <div class="admin-field">
+              <label for="modal-client-email">Email</label>
+              <input id="modal-client-email" type="email" required placeholder="claire@example.com" />
+            </div>
+          </div>
+
+          <div class="admin-field-row">
+            <div class="admin-field">
+              <label for="modal-service">Service</label>
+              <select id="modal-service"></select>
+            </div>
+            <div class="admin-field">
+              <label for="modal-size">Home Size</label>
+              <select id="modal-size"></select>
+            </div>
+          </div>
+
+          <div class="admin-field-row">
+            <div class="admin-field">
+              <label for="modal-frequency">Frequency</label>
+              <select id="modal-frequency"></select>
+            </div>
+            <div class="admin-field">
+              <label for="modal-date">Visit Date</label>
+              <input id="modal-date" type="date" required />
+            </div>
+          </div>
+
+          <div class="admin-field-row">
+            <div class="admin-field">
+              <label for="modal-estimate">Estimate ($)</label>
+              <input id="modal-estimate" type="number" min="1" placeholder="Auto-calculated" />
+            </div>
+            <div class="admin-field">
+              <label for="modal-specialist">Assigned Specialist</label>
+              <select id="modal-specialist"></select>
+            </div>
+          </div>
+
+          <div class="admin-field-row">
+            <div class="admin-field">
+              <label for="modal-status">Status</label>
+              <select id="modal-status">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="admin-field" style="justify-content: flex-end;">
+              <label style="display:flex;align-items:center;gap:0.45rem;text-transform:none;letter-spacing:0;font-size:0.86rem;color:var(--ink);cursor:pointer;">
+                <input type="checkbox" id="modal-recalc-estimate" checked />
+                Auto-calculate price from rules
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label for="modal-notes">Home Care Notes</label>
+            <textarea id="modal-notes" rows="3" placeholder="Gate code, marble/oak instructions, pet notes..."></textarea>
+          </div>
+
+          <div class="admin-modal-actions">
+            <button type="button" id="admin-modal-cancel" class="admin-btn admin-btn-secondary">
+              Cancel
+            </button>
+            <button type="submit" class="admin-btn admin-btn-primary">Save Booking</button>
+          </div>
+        </form>
+      </div>
+    </div>

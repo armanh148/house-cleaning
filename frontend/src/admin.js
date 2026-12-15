@@ -1229,9 +1229,17 @@ function bindEvents() {
   el('export-subscribers-btn')?.addEventListener('click', exportSubscribersCsv)
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+export function initAdmin() {
   bindEvents()
   loadDashboard()
-})
+}
+
+if (typeof window !== 'undefined' && !window.__ADMIN_REACT_MOUNT__) {
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initAdmin)
+  } else {
+    initAdmin()
+  }
+}
 
 
